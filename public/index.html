@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2d49">
+  <meta name="description" content="Organize e consulte documentação de software em uma POC local.">
+  <title>CodeLore AI | Documentação viva</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#inicio" class="brand" aria-label="CodeLore AI, início"><img src="/favicon.svg" width="44" height="38" alt=""><span>CodeLore AI<small>Documentação viva</small></span></a>
+      <nav aria-label="Navegação principal">
+        <a href="#inicio" data-nav="inicio">Visão geral</a>
+        <a href="#documentos" data-nav="documentos">Documentação</a>
+        <a href="#repositorio" data-nav="repositorio">Repositório</a>
+        <a href="#consulta" data-nav="consulta">Consultar</a>
+        <a href="#ia" data-nav="ia">Rascunho com IA</a>
+      </nav>
+      <span class="local-label">POC local</span>
+    </div>
+  </header>
+  <main class="container">
+    <div class="notice"><span aria-hidden="true">◎</span><p><strong>Ambiente local.</strong> <span id="ai-status" role="status">Verificando IA local...</span> Este ambiente não possui isolamento de rede validado; use apenas dados fictícios ou autorizados.</p></div>
+    <section class="view" id="view-inicio" aria-labelledby="overview-title">
+      <div class="intro">
+        <div class="intro-copy">
+          <h1 id="overview-title">Do código à documentação.</h1>
+          <p class="lead">Analise fontes, revise rascunhos e organize o conhecimento do time em Markdown.</p>
+          <div class="button-group"><a class="button primary" href="#documentos" id="new-shortcut">Criar documento</a><a class="button secondary" href="#ia">Gerar rascunho com IA</a></div>
+        </div>
+        <div class="intro-brand">
+          <div class="source-tab" aria-hidden="true"><span></span> README.md</div>
+          <img src="/favicon.svg" width="616" height="360" alt="CodeLore AI">
+        </div>
+      </div>
+      <div class="workspace">
+        <div class="workspace-main">
+          <div class="panel-heading"><div><h3>Os cinco pilares</h3><p>Explore a documentação organizada por jornada.</p></div><a href="#documentos">Ver documentos</a></div>
+          <div class="pillar-list" id="pillar-list"><p>Carregando documentos…</p></div>
+        </div>
+        <aside class="workspace-side">
+          <div class="side-intro"><span class="side-symbol" aria-hidden="true">⌘</span><h3>Do código ao contexto</h3><p>Comece conectando uma pasta local. O mapa mostra arquivos, tecnologias e testes encontrados.</p><a class="button secondary" href="#repositorio">Analisar repositório</a></div>
+          <div class="side-note"><strong>Revisão humana primeiro</strong><p>A análise é indicativa. Confirme o comportamento com o time antes de publicar qualquer documento.</p></div>
+        </aside>
+      </div>
+    </section>
+    <section class="view" id="view-documentos" aria-labelledby="docs-title" hidden>
+      <div class="section-head"><div><h2 id="docs-title">Documentação</h2><p>Arquivos Markdown locais, organizados por pilar.</p></div><div class="button-group"><button class="button secondary" id="export-portal">Exportar portal</button><button class="button primary" id="create-doc">Novo documento</button></div></div>
+      <p class="help" id="export-result" aria-live="polite"></p>
+      <div class="document-layout">
+        <div class="document-list"><label for="filter">Filtrar por pilar</label><select id="filter"><option value="">Todos os pilares</option></select><div id="docs-list" class="docs-list"></div></div>
+        <div class="editor" id="editor"><div class="empty"><span class="empty-symbol" aria-hidden="true">▤</span><h3>Seu conhecimento começa aqui</h3><p>Crie um documento ou selecione um existente para ler e editar.</p><button class="button secondary" id="empty-create">Criar documento</button></div></div>
+      </div>
+    </section>
+    <section class="view" id="view-repositorio" aria-labelledby="repo-title" hidden>
+      <div class="section-head"><div><h2 id="repo-title">Repositórios</h2><p>Inspecione uma pasta local ou analise um repositório com IA.</p></div></div>
+      <div class="tool-panel">
+        <form id="repo-form">
+          <label for="repo-path">Caminho absoluto da pasta</label>
+          <p class="help">Use um repositório local ao qual você tem acesso. A pasta não é enviada pela rede.</p>
+          <div class="input-row"><input id="repo-path" name="path" required placeholder="C:\projetos\meu-repositorio" autocomplete="off"><button class="button secondary" type="button" id="choose-folder">Escolher pasta</button><button class="button primary" type="submit">Analisar estrutura</button><button class="button secondary" type="button" id="check-drift">Verificar drift</button></div>
+        </form>
+        <div id="repo-result" class="result" aria-live="polite"><div class="empty compact"><h3>Nenhuma análise ainda</h3><p>Informe o caminho para visualizar os arquivos encontrados ou conferir mudanças locais no Git.</p></div></div>
+        <form id="public-repo-form" class="result">
+          <label for="repo-url">URL do repositório</label>
+          <p class="help">GitHub e GitLab públicos, ou repositórios públicos e internos do GitHub Enterprise quando configurado no servidor. A análise rápida usa trechos de até cinco arquivos da branch padrão; o repositório não é alterado.</p>
+          <div class="input-row"><input id="repo-url" type="url" required placeholder="https://github.com/organizacao/repositorio" autocomplete="off"><button class="button primary" type="submit">Analisar com IA</button></div>
+          <p class="help">Estimativa neste computador: 1 a 2 minutos com o modelo já carregado. A primeira análise pode demorar mais.</p>
+          <label for="analysis-budget">Orçamento para análise detalhada</label>
+          <div class="input-row"><select id="analysis-budget">
+            <option value="50000">Até 50 mil tokens de entrada</option>
+            <option value="200000">Até 200 mil tokens de entrada</option>
+            <option value="500000">Até 500 mil tokens de entrada</option>
+          </select><button class="button secondary" type="button" id="start-detailed">Iniciar análise detalhada</button></div>
+          <p class="help">Várias chamadas locais, potencialmente durante horas. O orçamento inclui instruções. Fontes e rascunhos parciais serão salvos em <code>data\analyses</code>, sem criptografia adicional.</p>
+        </form>
+        <div id="repo-progress" class="analysis-progress" hidden>
+          <div role="status"><strong>Análise em andamento</strong><p>Consultando o repositório e preparando o rascunho com a IA local.</p></div>
+          <span id="repo-elapsed" class="analysis-elapsed"></span>
+          <progress aria-label="Análise do repositório em andamento"></progress>
+        </div>
+        <div id="public-repo-result" class="result" aria-live="polite" hidden></div>
+        <section class="result" aria-labelledby="analyses-title">
+          <h3 id="analyses-title">Análises detalhadas</h3>
+          <p class="help">Revise e salve cada parte manualmente. Os arquivos locais permanecem no projeto.</p>
+          <div id="analysis-list" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+    <section class="view" id="view-consulta" aria-labelledby="search-title" hidden>
+      <div class="section-head"><div><h2 id="search-title">Consultar a base</h2><p>Encontre trechos com indicação do arquivo e da seção.</p></div></div>
+      <div class="tool-panel">
+        <form id="search-form"><label for="query">O que você procura?</label><div class="input-row"><input id="query" required maxlength="500" placeholder="Ex.: configuração do ambiente"><button class="button primary">Buscar trechos</button></div><p class="help">Busca por palavras, sem geração de resposta por IA.</p></form>
+        <div id="search-result" class="result" aria-live="polite"><div class="empty compact"><h3>Consulte suas fontes</h3><p>Os resultados aparecem aqui com o documento e a seção de origem.</p></div></div>
+      </div>
+    </section>
+    <section class="view" id="view-ia" aria-labelledby="ai-title" hidden>
+      <div class="section-head"><div><h2 id="ai-title">Rascunho com IA</h2><p>Prepare um texto com fonte identificada e revise antes de salvar.</p></div></div>
+      <div class="tool-panel">
+        <form id="ai-form">
+          <label for="ai-model">Nome do modelo local</label>
+          <input id="ai-model" required maxlength="100" value="gemma3:4b">
+          <label for="ai-file">Anexos</label>
+          <input id="ai-file" type="file" multiple aria-describedby="ai-file-help ai-formats-title">
+          <p class="help ai-file-meta" id="ai-file-help"><span>Até 5 arquivos, 200 MB cada</span><span id="ai-file-tip" role="status">Prefira trechos relevantes para agilizar.</span></p>
+          <details class="ai-tips">
+            <summary id="ai-formats-title">Formatos suportados</summary>
+            <dl id="ai-formats"></dl>
+            <p class="help" id="ai-formats-status" role="status">Carregando formatos…</p>
+            <p class="help">WebP estático; GIF e TIFF usam só o primeiro quadro ou página.</p>
+            <p class="help">Vídeos: a fala é transcrita e até 12 quadros são analisados ao longo de toda a duração por modelo local com visão. Cenas entre quadros podem ser omitidas.</p>
+          </details>
+          <details class="ai-tips">
+            <summary>Como agilizar?</summary>
+            <dl>
+              <div><dt>Vídeo e áudio</dt><dd>Corte pausas ou anexe a transcrição em .txt. Para documentar cenas específicas, anexe capturas.</dd></div>
+              <div><dt>PDF</dt><dd>Se o texto for selecionável, exporte só as páginas úteis para .txt.</dd></div>
+              <div><dt>Texto e código</dt><dd>Anexe apenas os capítulos ou trechos que quer documentar.</dd></div>
+            </dl>
+            <p class="help">O tempo depende da duração do áudio e do volume de texto, não só dos MB.</p>
+          </details>
+          <label for="ai-source-name">Identificação do texto colado (se houver)</label>
+          <input id="ai-source-name" maxlength="200" placeholder="Ex.: guia de configuração">
+          <label for="ai-source">Texto adicional</label>
+          <textarea id="ai-source" maxlength="40000"></textarea>
+          <p class="help">Não inclua segredos. A resposta é uma sugestão e não será salva automaticamente.</p>
+          <button class="button primary" type="submit">Gerar rascunho</button>
+        </form>
+        <div id="ai-progress" class="analysis-progress" hidden>
+          <div role="status"><strong>Análise em andamento</strong><p>Arquivos longos podem levar horas. Mantenha esta página aberta.</p></div>
+          <span id="ai-elapsed" class="analysis-elapsed"></span>
+          <progress aria-label="Análise dos anexos em andamento"></progress>
+        </div>
+        <div id="ai-result" class="result" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div><span>CodeLore AI</span><span>POC local, revisão humana obrigatória</span></div></footer>
+  <div id="message" class="message" role="status" aria-live="polite"></div>
+  <noscript>Ative o JavaScript para usar a POC local.</noscript>
+</body>
+</html>

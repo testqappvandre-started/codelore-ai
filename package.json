@@ -1,0 +1,13 @@
+{
+  "name": "codelore-local",
+  "version": "0.1.0",
+  "private": true,
+  "description": "POC local de documentação viva",
+  "scripts": {
+    "start": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\iniciar-ia.ps1",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
